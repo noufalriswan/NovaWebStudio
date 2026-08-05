@@ -31,10 +31,7 @@ export default function StartProject() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    console.log(form);
-
-    e.preventDefault();
-
+    // Prevent multiple submissions
     if (loading) return;
 
     setLoading(true);
@@ -55,14 +52,15 @@ export default function StartProject() {
         return;
       }
 
-      alert(data.message || "Something went wrong.");
+      alert(data.message || "Something went wrong");
     } catch (error) {
       console.error(error);
-      alert("Failed to submit. Please try again.");
+      alert("Server Error");
     } finally {
-      // Only re-enable if we stay on this page
+      // Only re-enable the button if we stay on this page
       setLoading(false);
     }
+
     setForm({
       name: "",
       email: "",
@@ -202,9 +200,40 @@ export default function StartProject() {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-cyan-500 py-4 text-lg font-bold text-slate-950 transition hover:bg-cyan-400"
+              disabled={loading}
+              className={`w-full rounded-xl py-4 text-lg font-bold transition-all duration-300
+    ${loading
+                  ? "cursor-not-allowed bg-slate-600 text-slate-300"
+                  : "bg-cyan-500 text-slate-950 hover:bg-cyan-400"
+                }`}
             >
-              Submit Project Request
+              {loading ? (
+                <div className="flex items-center justify-center gap-3">
+                  <svg
+                    className="h-5 w-5 animate-spin"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    />
+                  </svg>
+
+                  <span>Submitting...</span>
+                </div>
+              ) : (
+                "Submit Project Request 🚀"
+              )}
             </button>
             <div className="divider">
               <span>Or register with</span>
