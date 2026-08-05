@@ -41,6 +41,5 @@
 }
 
 .logo {
-  padding-top: 3px;
-  width: 50px;
+  border-radius: 10px;
 }
