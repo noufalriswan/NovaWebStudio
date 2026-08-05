@@ -61,7 +61,7 @@ export default function Portfolio() {
 
         {/* Heading */}
         <div
-          data-aos="fade-up"  data-aos-duration="600"
+          data-aos="fade-up" data-aos-duration="600"
         >
           <div className="text-center">
             <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-cyan-400">
@@ -81,7 +81,7 @@ export default function Portfolio() {
 
         {/* Portfolio Cards */}
         <div
-          data-aos="fade-up"  data-aos-duration="600" 
+          data-aos="fade-up" data-aos-duration="600"
         >
           <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 
@@ -114,15 +114,6 @@ export default function Portfolio() {
                     </span>
                   ))}
                 </div>
-
-                {/* Button */}
-                <Link
-                  href="/contact"
-                  className="mt-8 inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300"
-                >
-                  Start Similar Project
-                  <FaArrowRight />
-                </Link>
               </div>
             ))}
           </div>
