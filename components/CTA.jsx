@@ -79,9 +79,7 @@ export default function CTA() {
                     Support
                   </p>
                 </div>
-
               </div>
-
             </div>
           </div>
         </div>

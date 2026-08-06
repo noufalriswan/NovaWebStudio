@@ -188,9 +188,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="py-24 px-6 text-center">
-        <div
-          data-aos="fade-down" data-aos-duration="500"
-        >
+        
           <h2 className="text-4xl font-bold">
             Let's Build Something Amazing Together
           </h2>
@@ -199,18 +197,15 @@ export default function AboutPage() {
             Whether you need a business website, e-commerce platform, or custom
             web application, we're ready to help bring your vision to life.
           </p>
-        </div>
-        <div
-          data-aos="fade-up" data-aos-duration="500"
+
+        <Link
+          href="/start-project"
+          className="mt-10 inline-flex items-center gap-3 rounded-full bg-cyan-500 px-8 py-4 font-semibold text-slate-950 transition hover:scale-105"
         >
-          <Link
-            href="/contact"
-            className="mt-10 inline-flex items-center gap-3 rounded-full bg-cyan-500 px-8 py-4 font-semibold text-slate-950 transition hover:scale-105"
-          >
-            Contact Us
-            <FaArrowRight />
-          </Link>
-        </div>
+          Start Project With Us
+          <FaArrowRight />
+        </Link>
+
       </section>
     </main>
   );

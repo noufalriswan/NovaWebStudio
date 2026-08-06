@@ -175,31 +175,26 @@ export default function PortfolioPage() {
 
       {/* CTA */}
       <section className="py-24 px-6 text-center">
-        <div
-          data-aos="fade-up" data-aos-duration="500"
-        >
-          <FaGlobe className="mx-auto mb-6 text-6xl text-cyan-400" />
 
-          <h2 className="text-4xl font-bold">
-            Have a Project in Mind?
-          </h2>
+        <FaGlobe className="mx-auto mb-6 text-6xl text-cyan-400" />
 
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-400">
-            Let's create a modern, fast, and scalable website that helps
-            your business grow and stand out online.
-          </p>
-        </div>
-        <div
-          data-aos="fade-up" data-aos-duration="500"
+        <h2 className="text-4xl font-bold">
+          Have a Project in Mind?
+        </h2>
+
+        <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-400">
+          Let's create a modern, fast, and scalable website that helps
+          your business grow and stand out online.
+        </p>
+        
+        <Link
+          href="/start-project"
+          className="hidden md:inline-flex items-center gap-2 m-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 font-semibold text-white transition hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/30"
         >
-          <Link
-            href="/start-project"
-            className="hidden md:inline-flex items-center gap-2 m-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 font-semibold text-white transition hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/30"
-          >
-            Get Started
-            <FaArrowRight />
-          </Link>
-        </div>
+          Get Started
+          <FaArrowRight />
+        </Link>
+
       </section>
 
     </main>

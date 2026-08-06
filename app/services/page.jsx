@@ -149,26 +149,24 @@ export default function ServicesPage() {
 
       {/* CTA */}
       <section className="py-24 text-center px-6">
-        <div
-          data-aos="fade-up" data-aos-duration="400"
+
+        <h2 className="text-4xl font-bold">
+          Ready to Start Your Project?
+        </h2>
+
+        <p className="mx-auto mt-6 max-w-2xl text-slate-400">
+          Let's build a fast, secure, and modern website that helps your
+          business grow online.
+        </p>
+
+        <Link
+          href="/start-project"
+          className="mt-10 inline-flex items-center gap-3 rounded-full bg-cyan-500 px-8 py-4 font-semibold text-slate-950 transition hover:scale-105"
         >
-          <h2 className="text-4xl font-bold">
-            Ready to Start Your Project?
-          </h2>
+          Start Project
+          <FaArrowRight />
+        </Link>
 
-          <p className="mx-auto mt-6 max-w-2xl text-slate-400">
-            Let's build a fast, secure, and modern website that helps your
-            business grow online.
-          </p>
-
-          <Link
-            href="/contact"
-            className="mt-10 inline-flex items-center gap-3 rounded-full bg-cyan-500 px-8 py-4 font-semibold text-slate-950 transition hover:scale-105"
-          >
-            Contact Us
-            <FaArrowRight />
-          </Link>
-        </div>
       </section>
 
     </main>
