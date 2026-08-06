@@ -186,10 +186,10 @@ export default function PortfolioPage() {
           Let's create a modern, fast, and scalable website that helps
           your business grow and stand out online.
         </p>
-        
+
         <Link
           href="/start-project"
-          className="hidden md:inline-flex items-center gap-2 m-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 font-semibold text-white transition hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/30"
+          className="inline-flex items-center gap-2 m-4 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 px-6 py-3 font-semibold text-white transition duration-300 hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/30"
         >
           Get Started
           <FaArrowRight />
