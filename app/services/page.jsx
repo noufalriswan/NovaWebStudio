@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   FaLaptopCode,
   FaShoppingCart,
@@ -7,7 +8,6 @@ import {
   FaTools,
   FaArrowRight,
 } from "react-icons/fa";
-import Link from "next/link";
 
 export default function ServicesPage() {
   const services = [
@@ -50,69 +50,76 @@ export default function ServicesPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
+    <main className="min-h-screen bg-slate-950 text-white pt-24">
 
-      {/* Hero */}
-      <div
-        data-aos="fade-down" data-aos-duration="400"
-      >
-        <section className="py-24 text-center px-6">
-          <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-5 py-2 text-cyan-400">
+      {/* HERO (No AOS) */}
+      <section className="mx-auto max-w-7xl px-6 py-10 text-center sm:py-14 lg:py-20">
+        <div
+          data-aos="fade-up"
+          data-aos-duration="600"
+          data-aos-once="true"
+          data-aos-offset="50"
+        >
+          <span className="inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-5 py-2 text-sm font-medium text-cyan-400">
             🚀 Our Services
           </span>
 
-          <h1 className="mt-6 text-5xl font-bold md:text-6xl">
+          <h1 className="mt-8 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
             Professional Web Development Services
           </h1>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-slate-400 leading-8">
+          <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-slate-400 sm:text-lg">
             NovaWeb Studio helps businesses establish a strong online presence
             through modern websites, web applications, and digital solutions.
           </p>
-        </section>
-      </div>
-      {/* Services Grid */}
-      <section className="mx-auto max-w-7xl px-6 pb-24">
-        <div
-          data-aos="fade-up" data-aos-duration="400"
-        >
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="rounded-3xl border border-slate-800 bg-slate-900 p-8 transition duration-300 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-500/20"
-              >
-                <div className="mb-6">
-                  {service.icon}
-                </div>
-
-                <h2 className="text-2xl font-bold">
-                  {service.title}
-                </h2>
-
-                <p className="mt-4 leading-7 text-slate-400">
-                  {service.description}
-                </p>
-
-                <button className="mt-8 rounded-full border border-cyan-500 px-5 py-2 text-cyan-400 transition hover:bg-cyan-500 hover:text-slate-950">
-                  Learn More
-                </button>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="bg-slate-900 py-20">
+      {/* SERVICES */}
+
+      <section className="mx-auto max-w-7xl px-6 pb-20">
+
+        <div
+          data-aos="fade-up"
+          data-aos-duration="600"
+          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {services.map((service, index) => (
+            <div
+              key={index}
+              className="group rounded-3xl border border-slate-800 bg-slate-900 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-cyan-400 hover:shadow-2xl hover:shadow-cyan-500/20"
+            >
+              <div className="mb-6 transition group-hover:scale-110">
+                {service.icon}
+              </div>
+
+              <h2 className="text-2xl font-bold">
+                {service.title}
+              </h2>
+
+              <p className="mt-4 leading-7 text-slate-400">
+                {service.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+      </section>
+
+      {/* PROCESS */}
+
+      <section
+        className="bg-slate-900 py-20"
+        data-aos="fade-up"
+        data-aos-duration="600"
+      >
         <div className="mx-auto max-w-6xl px-6 text-center">
 
-          <h2 className="text-4xl font-bold">
+          <h2 className="text-3xl font-bold sm:text-4xl">
             Our Development Process
           </h2>
 
-          <div className="mt-14 grid gap-8 md:grid-cols-4">
+          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
             <div>
               <h3 className="text-5xl font-bold text-cyan-400">01</h3>
@@ -124,7 +131,7 @@ export default function ServicesPage() {
             <div>
               <h3 className="text-5xl font-bold text-cyan-400">02</h3>
               <p className="mt-4 text-slate-400">
-                UI/UX Design
+                UI / UX Design
               </p>
             </div>
 
@@ -148,20 +155,24 @@ export default function ServicesPage() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 text-center px-6">
 
-        <h2 className="text-4xl font-bold">
+      <section
+        className="px-6 py-20 text-center"
+        data-aos="fade-up"
+        data-aos-duration="600"
+      >
+        <h2 className="text-3xl font-bold sm:text-4xl">
           Ready to Start Your Project?
         </h2>
 
-        <p className="mx-auto mt-6 max-w-2xl text-slate-400">
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-400">
           Let's build a fast, secure, and modern website that helps your
           business grow online.
         </p>
 
         <Link
           href="/start-project"
-          className="mt-10 inline-flex items-center gap-3 rounded-full bg-cyan-500 px-8 py-4 font-semibold text-slate-950 transition hover:scale-105"
+          className="mt-10 inline-flex items-center gap-3 rounded-full bg-cyan-500 px-8 py-4 font-semibold text-slate-950 transition-all duration-300 hover:scale-105 hover:bg-cyan-400"
         >
           Start Project
           <FaArrowRight />

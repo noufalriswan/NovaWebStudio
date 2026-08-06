@@ -24,6 +24,12 @@ export default function Testimonials() {
       review:
         "The login page has a sleek, modern design with excellent attention to detail. The layout is clean, responsive, and provides a smooth user experience. It gives a professional first impression and reflects high-quality frontend development.",
     },
+    {
+      name: "Sophia Bennett",
+      company: "BrightEdge Consulting",
+      review:
+        "Working with NovaWeb Studio was a fantastic experience. They transformed our ideas into a professional business website that perfectly represents our brand. The project was completed on schedule, and the quality of work was exceptional.",
+    },
   ];
 
   return (
@@ -54,7 +60,7 @@ export default function Testimonials() {
         <div
           data-aos="fade-up" data-aos-duration="600"
         >
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
 
 
             {testimonials.map((item, index) => (

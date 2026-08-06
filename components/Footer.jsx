@@ -20,8 +20,12 @@ export default function Footer() {
           {/* Company */}
           <div>
             <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 p-3">
-                <FaCode className="text-2xl text-white" />
+              <div className="rounded-xl">
+                <img
+                  src="/logo.png"
+                  alt="NovaWeb Studio"
+                  className="h-10 w-auto sm:h-12 logo"
+                />
               </div>
 
               <div>
@@ -56,12 +60,6 @@ export default function Footer() {
               </li>
 
               <li>
-                <Link href="/about" className="hover:text-cyan-400">
-                  About
-                </Link>
-              </li>
-
-              <li>
                 <Link href="/services" className="hover:text-cyan-400">
                   Services
                 </Link>
@@ -74,8 +72,8 @@ export default function Footer() {
               </li>
 
               <li>
-                <Link href="/contact" className="hover:text-cyan-400">
-                  Contact
+                <Link href="/about" className="hover:text-cyan-400">
+                  About
                 </Link>
               </li>
 
@@ -128,21 +126,21 @@ export default function Footer() {
             <div className="mt-8 flex gap-4">
 
               <a
-                href="#"
+                href="https://github.com/noufalriswan" target="_blank"
                 className="rounded-full bg-slate-800 p-3 transition hover:bg-cyan-500"
               >
                 <FaGithub />
               </a>
 
               <a
-                href="#"
+                href="https://www.linkedin.com/in/noufalriswan/" target="_blank"
                 className="rounded-full bg-slate-800 p-3 transition hover:bg-cyan-500"
               >
                 <FaLinkedin />
               </a>
 
               <a
-                href="#"
+                href="https://www.instagram.com/r_izwann__/" target="_blank"
                 className="rounded-full bg-slate-800 p-3 transition hover:bg-cyan-500"
               >
                 <FaInstagram />
