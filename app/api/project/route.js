@@ -6,11 +6,10 @@ export async function POST(request) {
   try {
     // Connect to MongoDB
     await connectDB();
-
     // Read form data
     const body = await request.json();
 
-    // ✅ Check for duplicate submissions
+    // Check for duplicate submissions
     const existing = await Project.findOne({
       email: body.email,
       createdAt: {
@@ -28,7 +27,7 @@ export async function POST(request) {
       );
     }
 
-    // ✅ Save to MongoDB
+    //  Save to MongoDB
     const project = await Project.create(body);
 
     return NextResponse.json({

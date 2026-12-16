@@ -1,8 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { FaRocket, FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import { useRouter } from "next/navigation";
+import { Container, SectionHeader } from "@/components/ui";
+
+const inputClass =
+  "w-full rounded-lg border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-neutral-900";
+
+function Field({ label, children }) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-sm font-medium text-neutral-700">
+        {label}
+      </span>
+      {children}
+    </label>
+  );
+}
 
 export default function StartProject() {
 
@@ -74,81 +89,69 @@ export default function StartProject() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-950 py-12 sm:py-16 lg:py-20 text-white">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div
-          data-aos="fade-up" data-aos-duration="600"
-        >
-          <div className="text-center">
+    <main>
+      <Container narrow className="py-24 sm:py-32">
+        <SectionHeader
+          as="h1"
+          eyebrow="Start a project"
+          title="Tell us about your project"
+          text="Fill in the form and we'll get back to you within 24 hours."
+        />
 
-            <FaRocket className="mx-auto text-5xl sm:text-6xl text-cyan-400" />
-
-            <h1 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold">
-              Start Your Project
-            </h1>
-
-            <p className="mt-4 text-sm sm:text-base text-slate-400">
-              Tell us about your project and we'll get back to you within 24 hours.
-            </p>
-          </div>
-        </div>
-        <div
-          data-aos="fade-up" data-aos-duration="600"
-        >
-          <form
-            onSubmit={handleSubmit}
-            className="mt-10 sm:mt-14 rounded-3xl bg-slate-900 p-5 sm:p-8 space-y-5"
-          >
-            <div className="grid gap-6 md:grid-cols-2">
-
+        <form onSubmit={handleSubmit} className="mt-14 space-y-6">
+          <div className="grid gap-6 sm:grid-cols-2">
+            <Field label="Full name *">
               <input
                 type="text"
                 name="name"
-                placeholder="Full Name"
                 value={form.name}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-800 px-4 py-3 outline-none focus:ring-2 focus:ring-cyan-400"
+                className={inputClass}
                 required
               />
+            </Field>
 
+            <Field label="Email address *">
               <input
                 type="email"
                 name="email"
-                placeholder="Email Address"
                 value={form.email}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-800 px-4 py-3 outline-none focus:ring-2 focus:ring-cyan-400"
+                className={inputClass}
                 required
               />
+            </Field>
 
+            <Field label="Phone number">
               <input
                 type="text"
                 name="phone"
-                placeholder="Phone Number"
                 value={form.phone}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-800 px-4 py-3 outline-none focus:ring-2 focus:ring-cyan-400"
+                className={inputClass}
               />
+            </Field>
 
+            <Field label="Company name">
               <input
                 type="text"
                 name="company"
-                placeholder="Company Name"
                 value={form.company}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-800 px-4 py-3 outline-none focus:ring-2 focus:ring-cyan-400"
+                className={inputClass}
               />
+            </Field>
+          </div>
 
-            </div>
-
+          <Field label="Website type *">
             <select
               name="websiteType"
               value={form.websiteType}
               onChange={handleChange}
-              className="w-full rounded-xl bg-slate-800 px-4 py-3 outline-none"
+              className={inputClass}
               required
             >
-              <option value="">Select Website Type</option>
+              <option value="">Select website type</option>
               <option>Business Website</option>
               <option>E-Commerce Website</option>
               <option>Portfolio Website</option>
@@ -157,105 +160,96 @@ export default function StartProject() {
               <option>Restaurant Website</option>
               <option>Custom Web Application</option>
             </select>
+          </Field>
 
-            <div className="grid gap-6 md:grid-cols-2">
-
+          <div className="grid gap-6 sm:grid-cols-2">
+            <Field label="Estimated budget">
               <select
                 name="budget"
                 value={form.budget}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-800 px-4 py-3 outline-none"
+                className={inputClass}
               >
-                <option value="">Estimated Budget</option>
+                <option value="">Select budget</option>
                 <option>Below ₹10,000</option>
                 <option>₹10,000 - ₹25,000</option>
                 <option>₹25,000 - ₹50,000</option>
                 <option>Above ₹50,000</option>
               </select>
+            </Field>
 
+            <Field label="Project timeline">
               <select
                 name="timeline"
                 value={form.timeline}
                 onChange={handleChange}
-                className="rounded-xl bg-slate-800 px-4 py-3 outline-none"
+                className={inputClass}
               >
-                <option value="">Project Timeline</option>
+                <option value="">Select timeline</option>
                 <option>1 Week</option>
                 <option>2 Weeks</option>
                 <option>1 Month</option>
                 <option>Flexible</option>
               </select>
+            </Field>
+          </div>
 
-            </div>
-
+          <Field label="Project details *">
             <textarea
               rows={5}
               name="message"
               placeholder="Describe your project..."
               value={form.message}
               onChange={handleChange}
-              className="w-full rounded-xl bg-slate-800 px-4 py-3 outline-none focus:ring-2 focus:ring-cyan-400"
+              className={inputClass}
               required
             ></textarea>
+          </Field>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className={`w-full rounded-xl py-3 sm:py-4 text-base sm:text-lg font-bold
-    ${loading
-                  ? "cursor-not-allowed bg-slate-600 text-slate-300"
-                  : "bg-cyan-500 text-slate-950 hover:bg-cyan-400"
-                }`}
-            >
-              {loading ? (
-                <div className="flex items-center justify-center gap-3">
-                  <svg
-                    className="h-5 w-5 animate-spin"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                    />
-                  </svg>
+          <button
+            type="submit"
+            disabled={loading}
+            className="flex w-full items-center justify-center gap-3 rounded-full bg-neutral-900 py-4 text-sm font-medium text-white transition-colors hover:bg-neutral-700 disabled:cursor-not-allowed disabled:bg-neutral-400"
+          >
+            {loading && (
+              <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                />
+              </svg>
+            )}
+            {loading ? "Submitting..." : "Submit project request"}
+          </button>
 
-                  <span>Submitting...</span>
-                </div>
-              ) : (
-                "Submit Project Request"
-              )}
-            </button>
-            <div className="flex items-center gap-4 py-2">
-              <div className="h-px flex-1 bg-slate-700"></div>
+          <div className="flex items-center gap-4 py-2">
+            <div className="h-px flex-1 bg-neutral-200"></div>
+            <span className="whitespace-nowrap text-sm text-neutral-400">
+              or contact us via
+            </span>
+            <div className="h-px flex-1 bg-neutral-200"></div>
+          </div>
 
-              <span className="text-sm text-slate-400 whitespace-nowrap">
-                Or contact us via
-              </span>
-
-              <div className="h-px flex-1 bg-slate-700"></div>
-            </div>
-            <a
-              href="https://wa.me/916382628624?text=Hello%20NovaWeb%20Studio,%20I%20want%20to%20start%20a%20new%20website%20project."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-3 rounded-xl bg-green-500 px-4 py-3 sm:py-4 text-base sm:text-lg font-bold text-white transition hover:bg-green-600"
-            >
-              <FaWhatsapp className="text-2xl" />
-              Contact on WhatsApp
-            </a>
-          </form>
-        </div>
-      </div >
-    </main >
+          <a
+            href="https://wa.me/916382628624?text=Hello%20NovaWeb%20Studio,%20I%20want%20to%20start%20a%20new%20website%20project."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full items-center justify-center gap-3 rounded-full border border-neutral-300 py-4 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-900"
+          >
+            <FaWhatsapp className="text-lg text-green-600" />
+            WhatsApp
+          </a>
+        </form>
+      </Container>
+    </main>
   );
 }

@@ -2,44 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-.divider {
-  display: flex;
-  align-items: center;
-  color: #999;
-  margin-bottom: 25px;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #555;
-}
-
-.divider span {
-  margin: 0 15px;
-  font-size: 14px;
-}
-
-@keyframes floating {
-  0% {
-    transform: translateY(0px);
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
   }
 
-  50% {
-    transform: translateY(-12px);
+  body {
+    @apply bg-white text-neutral-900;
   }
 
-  100% {
-    transform: translateY(0px);
+  ::selection {
+    @apply bg-neutral-900 text-white;
   }
-}
-
-.float-animation {
-  animation: floating 4s ease-in-out infinite;
 }
 
 .logo {
-  border-radius: 10px;
+  border-radius: 8px;
 }
